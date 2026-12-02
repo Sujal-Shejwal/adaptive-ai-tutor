@@ -10,8 +10,11 @@ import {
   WifiOff,
 } from "lucide-react";
 
-const API_BASE = import.meta.env.VITE_API_BASE_URL;
-const WS_URL = import.meta.env.VITE_WS_URL || API_BASE.replace(/^http/, "ws");
+const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:8080";
+const WS_BASE = (
+  import.meta.env.VITE_WS_URL || API_BASE.replace(/^http/, "ws")
+).replace(/\/+$/, "");
+const WS_URL = WS_BASE.endsWith("/ws") ? WS_BASE : `${WS_BASE}/ws`;
 
 function getCurrentUserId() {
   const storedId = localStorage.getItem("userId");

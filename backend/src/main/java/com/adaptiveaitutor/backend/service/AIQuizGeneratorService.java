@@ -268,9 +268,30 @@ public class AIQuizGeneratorService {
                     .call()
                     .content();
         } catch (Exception exception) {
+
+            System.err.println("\n========== AI QUIZ GENERATION FAILED ==========");
+            System.err.println("Exception: " + exception.getClass().getName());
+            System.err.println("Message: " + exception.getMessage());
+
+            Throwable rootCause = exception;
+
+            while (rootCause.getCause() != null) {
+                rootCause = rootCause.getCause();
+            }
+
+            System.err.println("ROOT CAUSE: "
+                    + rootCause.getClass().getName());
+
+            System.err.println("ROOT MESSAGE: "
+                    + rootCause.getMessage());
+
             exception.printStackTrace();
+
+            System.err.println("========== END AI ERROR ==========\n");
+
             throw new RuntimeException(
-                    "Unable to generate quiz using AI."
+                    "Unable to generate quiz using AI.",
+                    exception
             );
         }
 

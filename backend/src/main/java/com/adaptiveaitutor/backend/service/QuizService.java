@@ -4,6 +4,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.adaptiveaitutor.backend.entity.Quiz;
@@ -33,13 +34,16 @@ public class QuizService {
 
     private final UserRepository userRepository;
 
+    private final JdbcTemplate jdbcTemplate;
+
     public QuizService(
             QuizRepository quizRepository,
             QuizQuestionRepository quizQuestionRepository,
             QuizAttemptRepository quizAttemptRepository,
             SubjectRepository subjectRepository,
             TopicRepository topicRepository,
-            UserRepository userRepository) {
+            UserRepository userRepository,
+            JdbcTemplate jdbcTemplate) {
 
         this.quizRepository =
                 quizRepository;
@@ -58,6 +62,9 @@ public class QuizService {
 
         this.userRepository =
                 userRepository;
+
+        this.jdbcTemplate =
+                jdbcTemplate;
     }
 
     // =====================================================
@@ -480,7 +487,6 @@ public class QuizService {
                         .orElse(null);
 
         if (quiz == null) {
-
             return false;
         }
 
@@ -490,25 +496,33 @@ public class QuizService {
 
         boolean hasAttempts =
                 quizAttemptRepository
-                        .existsByQuizId(
-                                quizId
-                        );
+                        .existsByQuizId(quizId);
 
         if (hasAttempts) {
-
             throw new RuntimeException(
                     "This quiz cannot be deleted because students have already submitted it."
             );
         }
 
         // -------------------------------------------------
+        // DELETE CLASSROOM ASSIGNMENT REFERENCES
+        // -------------------------------------------------
+        // A quiz may be referenced by quiz_assignments.
+        // Remove those links first to satisfy the foreign key.
+        // This runs in the same transaction as quiz deletion.
+
+        jdbcTemplate.update(
+                "DELETE FROM quiz_assignments WHERE quiz_id = ?",
+                quizId
+        );
+
+        // -------------------------------------------------
         // DELETE QUIZ
         // -------------------------------------------------
 
-        quizRepository.delete(
-                quiz
-        );
+        quizRepository.delete(quiz);
 
         return true;
     }
+
 }

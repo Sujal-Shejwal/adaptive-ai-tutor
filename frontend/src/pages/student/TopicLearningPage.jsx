@@ -747,10 +747,14 @@ const TopicLearningPage = () => {
                     height:
                       "100%",
 
-                    playerVars: {
-                      rel: 0,
-                      playsinline: 1,
-                    },
+                    
+playerVars: {
+  rel: 0,
+  playsinline: 1,
+  enablejsapi: 1,
+  origin: window.location.origin,
+},
+
 
                     events: {
 

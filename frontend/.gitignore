@@ -1,24 +1,59 @@
-# Logs
-logs
+
+# ==============================
+# LOGS
+# ==============================
+logs/
 *.log
+backend/backend-log.txt
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
+# ==============================
+# ENVIRONMENT VARIABLES / SECRETS
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# DEPENDENCIES
+# ==============================
+node_modules/
+
+# ==============================
+# BUILD OUTPUT
+# ==============================
+dist/
+dist-ssr/
+target/
 *.local
 
-# Editor directories and files
+# ==============================
+# EDITOR DIRECTORIES AND FILES
+# ==============================
 .vscode/*
 !.vscode/extensions.json
-.idea
+.idea/
 .DS_Store
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+
+# ==============================
+# JAVA / MAVEN
+# ==============================
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+
+# ==============================
+# OPERATING SYSTEM
+# ==============================
+Thumbs.db
