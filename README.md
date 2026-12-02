@@ -2,13 +2,26 @@
 
 ### AI-Powered Personalized Learning Platform
 
-\<p align="center">
-&#x20; A full-stack AI-powered learning platform that personalizes education through intelligent tutoring, adaptive assessments, and performance-based learning recommendations.
-\</p>
+<p align="center">
+  A full-stack AI-powered learning platform that personalizes education through intelligent tutoring, adaptive assessments, and performance-based learning recommendations.
+</p>
 
-\<p align="center">   \<a href="[https://www.adaptiveaitutor.me/](https://www.adaptiveaitutor.me/)">     \<strong>🌐 Live Demo\</strong>   \</a>   \&nbsp; | \&nbsp;   \<a href="[https://github.com/Sujal-Shejwal/adaptive-ai-tutor](https://github.com/Sujal-Shejwal/adaptive-ai-tutor)">     \<strong>💻 Source Code\</strong>   \</a> \</p>
+<p align="center">
+  <a href="https://www.adaptiveaitutor.me/"><strong>🌐 Live Demo</strong></a>
+  &nbsp; | &nbsp;
+  <a href="https://github.com/Sujal-Shejwal/adaptive-ai-tutor"><strong>💻 Source Code</strong></a>
+  &nbsp; | &nbsp;
+  <a href="https://www.linkedin.com/in/sujal-shejwal-76b369259/"><strong>👨‍💻 Developer</strong></a>
+</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/React.js-Frontend-61DAFB?logo=react&logoColor=black](https://img.shields.io/badge/React.js-Frontend-61DAFB?logo=react\&logoColor=black)" />   \<img src="[https://img.shields.io/badge/Java-Spring%20Boot-6DB33F?logo=springboot&logoColor=white](https://img.shields.io/badge/Java-Spring%20Boot-6DB33F?logo=springboot\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white](https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/AI-Google%20Gemini-4285F4?logo=google&logoColor=white](https://img.shields.io/badge/AI-Google%20Gemini-4285F4?logo=google\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/RAG-Implemented-purple](https://img.shields.io/badge/RAG-Implemented-purple)" /> \</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/React.js-Frontend-61DAFB?logo=react&logoColor=black" alt="React.js" />
+  <img src="https://img.shields.io/badge/Java-Spring_Boot-6DB33F?logo=springboot&logoColor=white" alt="Spring Boot" />
+  <img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Google_Gemini-AI-4285F4?logo=google&logoColor=white" alt="Google Gemini" />
+  <img src="https://img.shields.io/badge/Spring_AI-Integration-6DB33F" alt="Spring AI" />
+  <img src="https://img.shields.io/badge/RAG-Implemented-purple" alt="RAG" />
+</p>
 
 ---
 
@@ -37,6 +50,8 @@ Traditional learning systems generally lack:
 - Effective communication between teachers and students.
 
 **Proposed Solution:** An intelligent learning platform that combines AI tutoring, adaptive quizzes, document-based knowledge retrieval, and learning analytics to support personalized education.
+
+---
 
 ## ✨ Key Features
 
@@ -81,24 +96,28 @@ Traditional learning systems generally lack:
 - Real-time student–teacher messaging.
 - Persistent chat history.
 
+---
+
 ## 🛠️ Technology Stack
 
-| Layer                   | Technologies           |
-| ----------------------- | ---------------------- |
-| Frontend                | React.js, JavaScript   |
-| Styling                 | Tailwind CSS           |
-| Backend                 | Java, Spring Boot      |
-| API Architecture        | REST APIs              |
-| Database                | PostgreSQL             |
-| Vector Storage          | pgvector               |
-| AI Integration          | Google Gemini API      |
-| AI Framework            | Spring AI              |
-| Embeddings              | Gemini Embedding Model |
-| Document Processing     | Apache PDFBox          |
-| Real-Time Communication | WebSocket, STOMP       |
-| Version Control         | Git, GitHub            |
-| Frontend Hosting        | Vercel                 |
-| Database Hosting        | Railway                |
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript |
+| Styling | Tailwind CSS |
+| Backend | Java, Spring Boot |
+| API Architecture | REST APIs |
+| Database | PostgreSQL |
+| Vector Storage | pgvector |
+| AI Integration | Google Gemini API |
+| AI Framework | Spring AI |
+| Embeddings | Gemini Embedding Model |
+| Document Processing | Apache PDFBox |
+| Real-Time Communication | WebSocket, STOMP |
+| Version Control | Git, GitHub |
+| Frontend Hosting | Vercel |
+| Database Hosting | Railway |
+
+---
 
 ## 🏗️ System Architecture
 
@@ -124,11 +143,13 @@ pgvector operates within PostgreSQL to store document embeddings and perform sem
 
 Google Gemini processes prompts, generates embeddings, answers student questions, and creates quiz questions.
 
+---
+
 ## 🧠 Retrieval-Augmented Generation (RAG) Workflow
 
 The AI Tutor uses RAG to generate responses grounded in teacher-uploaded educational materials.
 
-**Document Ingestion Process**
+### Document Ingestion Process
 
 1. Teacher uploads a PDF learning document.
 2. Backend retrieves the uploaded document.
@@ -137,7 +158,7 @@ The AI Tutor uses RAG to generate responses grounded in teacher-uploaded educati
 5. Google Gemini generates vector embeddings.
 6. Embeddings are stored in PostgreSQL using pgvector.
 
-**Question Answering Process**
+### Question Answering Process
 
 1. Student submits a question through the AI Tutor.
 2. The system generates an embedding for the question.
@@ -149,6 +170,8 @@ The AI Tutor uses RAG to generate responses grounded in teacher-uploaded educati
 
 This approach helps the AI Tutor answer questions using relevant uploaded course material rather than relying only on general model knowledge.
 
+---
+
 ## 📊 Adaptive Learning Workflow
 
 The platform analyzes student quiz performance to identify topics that require improvement.
@@ -159,6 +182,8 @@ The platform analyzes student quiz performance to identify topics that require i
 - Learning recommendations are generated.
 - Students can practise identified topics through adaptive quizzes.
 - Quiz difficulty and learning recommendations can be adjusted based on performance.
+
+---
 
 ## 📁 Project Structure
 
@@ -195,6 +220,8 @@ adaptive-ai-tutor/
 ├── README.md
 └── .gitignore
 ```
+
+---
 
 ## ⚙️ Installation and Setup
 
@@ -279,7 +306,9 @@ cd frontend
 npm install
 ```
 
-Configure the frontend API URL in `frontend/.env`:
+Configure the frontend API URL in the frontend environment file according to your API configuration.
+
+For example, if your application uses `VITE_API_BASE_URL`:
 
 ```env
 VITE_API_BASE_URL=http://localhost:8080
@@ -299,6 +328,8 @@ http://localhost:5173
 
 The application should now be accessible locally.
 
+---
+
 ## 🧪 Testing
 
 The application has been tested through functional workflows, including:
@@ -314,6 +345,8 @@ The application has been tested through functional workflows, including:
 - Student–teacher classroom messaging.
 - REST API verification using Postman.
 
+---
+
 ## 🔮 Future Enhancements
 
 - Multilingual AI tutoring.
@@ -324,22 +357,21 @@ The application has been tested through functional workflows, including:
 - Personalized learning paths.
 - Advanced educational analytics and reporting.
 
+---
+
 ## 👨‍💻 Developer
 
 **Sujal Shejwal**
 
 B.Tech – Information Technology
 
-GitHub: [Sujal-Shejwal](https://github.com/Sujal-Shejwal)
-
-LinkedIn: [Sujal Shejwal](https://www.linkedin.com/in/sujal-shejwal-76b369259/)
-
-Project Repository: [Adaptive AI Tutor](https://github.com/Sujal-Shejwal/adaptive-ai-tutor)
-
-Live Demo: [https://www.adaptiveaitutor.me/](https://www.adaptiveaitutor.me/)
+- **GitHub:** [Sujal-Shejwal](https://github.com/Sujal-Shejwal)
+- **LinkedIn:** [Sujal Shejwal](https://www.linkedin.com/in/sujal-shejwal-76b369259/)
+- **Project Repository:** [Adaptive AI Tutor](https://github.com/Sujal-Shejwal/adaptive-ai-tutor)
+- **Live Demo:** [adaptiveaitutor.me](https://www.adaptiveaitutor.me/)
 
 ---
 
-\<p align="center">
-&#x20; \<strong>Adaptive AI Tutor — Making Learning Smarter, Personalized, and Accessible.\</strong>
-\</p>
+<p align="center">
+  <strong>Adaptive AI Tutor — Making Learning Smarter, Personalized, and Accessible.</strong>
+</p>
