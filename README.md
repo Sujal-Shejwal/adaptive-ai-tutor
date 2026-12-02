@@ -1,242 +1,353 @@
-# 🎓 Adaptive AI Tutor
+# Adaptive AI Tutor
 
-### AI-Powered Personalized Learning Platform
+**An AI-powered personalized learning platform built with React, Spring Boot, PostgreSQL, pgvector, and Google Gemini.**
+
+Adaptive AI Tutor is a full-stack educational platform designed to deliver personalized learning experiences through AI-assisted tutoring, adaptive assessments, document-based knowledge retrieval, and performance analytics.
+
+The platform connects students and teachers through dedicated learning and management interfaces. It combines Retrieval-Augmented Generation (RAG) with semantic search to provide context-aware academic assistance based on teacher-uploaded learning materials.
 
 <p align="center">
-  A full-stack AI-powered learning platform that personalizes education through intelligent tutoring, adaptive assessments, and performance-based learning recommendations.
+  <a href="https://www.adaptiveaitutor.me/"><strong>Live Application</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/Sujal-Shejwal/adaptive-ai-tutor"><strong>Source Code</strong></a>
+  &nbsp; · &nbsp;
+  <a href="https://www.linkedin.com/in/sujal-shejwal-76b369259/"><strong>Developer Profile</strong></a>
 </p>
 
 <p align="center">
-  <a href="https://www.adaptiveaitutor.me/"><strong>🌐 Live Demo</strong></a>
-  &nbsp; | &nbsp;
-  <a href="https://github.com/Sujal-Shejwal/adaptive-ai-tutor"><strong>💻 Source Code</strong></a>
-  &nbsp; | &nbsp;
-  <a href="https://www.linkedin.com/in/sujal-shejwal-76b369259/"><strong>👨‍💻 Developer</strong></a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/React.js-Frontend-61DAFB?logo=react&logoColor=black" alt="React.js" />
-  <img src="https://img.shields.io/badge/Java-Spring_Boot-6DB33F?logo=springboot&logoColor=white" alt="Spring Boot" />
-  <img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql&logoColor=white" alt="PostgreSQL" />
-  <img src="https://img.shields.io/badge/Google_Gemini-AI-4285F4?logo=google&logoColor=white" alt="Google Gemini" />
-  <img src="https://img.shields.io/badge/Spring_AI-Integration-6DB33F" alt="Spring AI" />
-  <img src="https://img.shields.io/badge/RAG-Implemented-purple" alt="RAG" />
+  <img src="https://img.shields.io/badge/Frontend-React-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React" />
+  <img src="https://img.shields.io/badge/Backend-Spring_Boot-6DB33F?style=flat-square&logo=springboot&logoColor=white" alt="Spring Boot" />
+  <img src="https://img.shields.io/badge/Language-Java-ED8B00?style=flat-square&logo=openjdk&logoColor=white" alt="Java" />
+  <img src="https://img.shields.io/badge/Database-PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/AI-Google_Gemini-4285F4?style=flat-square&logo=google&logoColor=white" alt="Google Gemini" />
 </p>
 
 ---
 
-## 📌 Project Overview
+## 1. Overview
 
-**Adaptive AI Tutor** is an AI-powered educational platform designed to make digital learning more personalized, interactive, and effective.
+Conventional digital learning platforms often deliver standardized educational content without sufficiently considering individual student performance, learning difficulties, or subject-specific requirements.
 
-Traditional learning platforms often provide the same learning experience to every student, regardless of their individual understanding or academic performance.
+Adaptive AI Tutor addresses this challenge through an integrated learning environment that combines:
 
-Adaptive AI Tutor addresses this limitation by combining Generative AI, Retrieval-Augmented Generation (RAG), adaptive assessments, and performance analytics.
+- **AI-assisted learning:** Context-aware academic assistance powered by Google Gemini.
+- **Knowledge retrieval:** RAG-based retrieval of relevant information from uploaded educational documents.
+- **Adaptive assessment:** Practice quizzes and performance-based learning recommendations.
+- **Learning analytics:** Topic-level performance monitoring to identify areas requiring improvement.
+- **Classroom collaboration:** Dedicated teacher and student workflows with real-time communication.
 
-The platform provides separate interfaces for students and teachers, enabling teachers to manage learning resources and assessments while students receive personalized learning support.
+The system is designed around two primary user roles:
 
-The AI Tutor uses teacher-uploaded course materials to provide context-aware explanations, while adaptive quizzes and performance analysis help identify topics that require additional attention.
+| User | Responsibilities |
+|---|---|
+| Student | Access learning materials, interact with the AI Tutor, attempt quizzes, and monitor academic progress. |
+| Teacher | Manage subjects, organize classrooms, upload learning resources, create assessments, and monitor student performance. |
 
-## 🎯 Problem Statement
+## 2. Core Capabilities
 
-Students often face difficulties understanding complex academic concepts and identifying their weak areas.
+### Student Learning Environment
 
-Traditional learning systems generally lack:
-
-- Personalized learning assistance.
-- Context-aware answers based on course materials.
-- Adaptive assessments based on student performance.
-- Meaningful performance analysis and learning recommendations.
-- Effective communication between teachers and students.
-
-**Proposed Solution:** An intelligent learning platform that combines AI tutoring, adaptive quizzes, document-based knowledge retrieval, and learning analytics to support personalized education.
-
----
-
-## ✨ Key Features
-
-### 👨‍🎓 Student Module
-
-- Personalized student dashboard.
-- Subject, unit, and topic-wise learning.
-- AI-powered tutor for academic doubt solving.
-- Context-aware responses using uploaded learning materials.
+- Personalized dashboard with academic performance insights.
+- Subject, unit, and topic-based learning navigation.
+- AI-powered academic question answering.
+- Document-grounded explanations using RAG.
 - AI-generated adaptive practice quizzes.
-- Automatic quiz evaluation and result generation.
-- Performance tracking and learning analytics.
-- Personalized learning recommendations.
-- Classroom access and real-time communication.
+- Automated assessment evaluation and scoring.
+- Topic-level performance tracking.
+- Personalized recommendations for topics requiring improvement.
+- Classroom participation and real-time messaging.
 
-### 👨‍🏫 Teacher Module
+### Teacher Management Environment
 
 - Dedicated teacher dashboard.
 - Subject, unit, and topic management.
-- PDF-based learning material uploads.
+- PDF-based educational resource management.
 - Classroom creation and student management.
-- Quiz creation and management.
+- Quiz creation and assignment management.
 - AI-powered MCQ generation from uploaded course materials.
-- Student quiz performance monitoring.
-- Classroom announcements and real-time chat.
+- Student assessment and performance monitoring.
+- Classroom communication and announcements.
 
-### 🤖 AI and Intelligent Learning Features
+### Intelligent Learning Infrastructure
 
 - Retrieval-Augmented Generation (RAG).
-- PDF text extraction and document processing.
-- Text chunking with overlapping segments.
-- Semantic embedding generation.
-- Vector similarity search using pgvector.
+- PDF text extraction and preprocessing.
+- Overlapping text chunking.
+- Vector embedding generation.
+- Semantic similarity search using pgvector.
 - Google Gemini API integration.
-- AI-generated multiple-choice questions.
-- Performance-based adaptive learning recommendations.
+- Performance-driven adaptive learning recommendations.
 
-### 💬 Real-Time Communication
+### Real-Time Communication
 
 - WebSocket-based classroom communication.
-- STOMP messaging.
-- Real-time student–teacher messaging.
-- Persistent chat history.
+- STOMP messaging protocol.
+- Real-time message broadcasting.
+- Persistent classroom message history.
 
 ---
 
-## 🛠️ Technology Stack
+## 3. Technology Stack
 
-| Layer | Technologies |
-|---|---|
-| Frontend | React.js, JavaScript |
-| Styling | Tailwind CSS |
-| Backend | Java, Spring Boot |
-| API Architecture | REST APIs |
-| Database | PostgreSQL |
-| Vector Storage | pgvector |
-| AI Integration | Google Gemini API |
-| AI Framework | Spring AI |
-| Embeddings | Gemini Embedding Model |
-| Document Processing | Apache PDFBox |
-| Real-Time Communication | WebSocket, STOMP |
-| Version Control | Git, GitHub |
-| Frontend Hosting | Vercel |
-| Database Hosting | Railway |
+The application uses a Java-based backend architecture, a React frontend, and a PostgreSQL database integrated with vector search capabilities.
 
----
-
-## 🏗️ System Architecture
-
-The application follows a layered frontend–backend architecture.
-
-### 1. Presentation Layer
-
-React.js provides separate interfaces for students and teachers, including dashboards, learning pages, quizzes, and classroom communication.
-
-### 2. Backend Layer
-
-Spring Boot manages business logic, REST API endpoints, authentication, classroom operations, quiz processing, and AI integration.
-
-### 3. Database Layer
-
-PostgreSQL stores application data, including users, subjects, units, topics, classrooms, quizzes, submissions, and learning records.
-
-### 4. Vector Search Layer
-
-pgvector operates within PostgreSQL to store document embeddings and perform semantic similarity searches.
-
-### 5. AI Integration Layer
-
-Google Gemini processes prompts, generates embeddings, answers student questions, and creates quiz questions.
+| Component | Technology | Purpose |
+|---|---|---|
+| Frontend | React.js | User interface and client-side application |
+| Programming Language | JavaScript | Frontend application logic |
+| Styling | Tailwind CSS | Responsive UI styling |
+| Backend | Java, Spring Boot | Business logic and application services |
+| API Layer | Spring Boot REST APIs | Frontend–backend communication |
+| Database | PostgreSQL | Relational application data |
+| Vector Database | pgvector | Embedding storage and similarity search |
+| AI Model | Google Gemini | Generative AI and question answering |
+| AI Framework | Spring AI | AI model and vector store integration |
+| Embedding Model | Gemini Embedding | Semantic vector generation |
+| PDF Processing | Apache PDFBox | PDF text extraction |
+| Real-Time Messaging | WebSocket, STOMP | Classroom communication |
+| Version Control | Git, GitHub | Source code management |
+| Frontend Deployment | Vercel | Frontend hosting |
+| Database Hosting | Railway | Database hosting |
 
 ---
 
-## 🧠 Retrieval-Augmented Generation (RAG) Workflow
+## 4. System Architecture
 
-The AI Tutor uses RAG to generate responses grounded in teacher-uploaded educational materials.
+The application follows a layered client–server architecture that separates presentation, application logic, persistent storage, and AI-powered processing.
 
-### Document Ingestion Process
+### Architectural Components
 
-1. Teacher uploads a PDF learning document.
-2. Backend retrieves the uploaded document.
-3. Apache PDFBox extracts the document text.
-4. Extracted text is divided into smaller chunks with overlapping content.
-5. Google Gemini generates vector embeddings.
-6. Embeddings are stored in PostgreSQL using pgvector.
+**1. Presentation Layer**
 
-### Question Answering Process
+React.js provides the student and teacher interfaces, including dashboards, classroom management, learning materials, quizzes, and AI Tutor interactions.
 
-1. Student submits a question through the AI Tutor.
-2. The system generates an embedding for the question.
-3. pgvector performs semantic similarity search.
-4. Relevant document chunks are retrieved.
-5. Retrieved context is included in the prompt.
-6. Google Gemini generates a context-aware response.
-7. The response is displayed to the student.
+**2. Application Layer**
 
-This approach helps the AI Tutor answer questions using relevant uploaded course material rather than relying only on general model knowledge.
+Spring Boot handles application services, REST endpoints, authentication, business logic, classroom operations, assessment workflows, and AI integration.
 
----
+**3. Data Layer**
 
-## 📊 Adaptive Learning Workflow
+PostgreSQL manages structured application data such as users, subjects, units, topics, classrooms, quizzes, submissions, and performance records.
 
-The platform analyzes student quiz performance to identify topics that require improvement.
+**4. Vector Retrieval Layer**
 
-- Quiz results are recorded.
-- Topic-wise performance is evaluated.
-- Weak topics are identified.
-- Learning recommendations are generated.
-- Students can practise identified topics through adaptive quizzes.
-- Quiz difficulty and learning recommendations can be adjusted based on performance.
+pgvector operates within PostgreSQL to store document embeddings and support semantic similarity searches.
 
----
+**5. AI Integration Layer**
 
-## 📁 Project Structure
+Spring AI integrates Google Gemini models for generative responses and embedding operations.
+
+### High-Level Architecture
 
 ```text
-adaptive-ai-tutor/
-│
-├── backend/
-│   ├── src/
-│   │   └── main/
-│   │       ├── java/
-│   │       │   └── com/
-│   │       │       └── adaptiveaitutor/
-│   │       │           └── backend/
-│   │       │               ├── config/
-│   │       │               ├── controller/
-│   │       │               ├── dto/
-│   │       │               ├── entity/
-│   │       │               ├── repository/
-│   │       │               └── service/
-│   │       └── resources/
-│   ├── pom.xml
-│   └── Dockerfile
-│
-├── frontend/
-│   ├── public/
-│   ├── src/
-│   │   ├── api/
-│   │   ├── assets/
-│   │   ├── components/
-│   │   ├── data/
-│   │   └── pages/
-│   └── package.json
-│
-├── README.md
-└── .gitignore
+                  CLIENT APPLICATION
+                         |
+                  React.js Frontend
+                         |
+                    REST APIs
+                         |
+                 Spring Boot Backend
+                         |
+          +--------------+--------------+
+          |              |              |
+      Application     AI Services     WebSocket
+       Services       (Spring AI)      / STOMP
+          |              |              |
+          |          Google Gemini   Classroom
+          |             API           Messaging
+          |              |
+          +--------------+
+                         |
+                   PostgreSQL
+                         |
+                      pgvector
+                         |
+                Semantic Retrieval
 ```
 
 ---
 
-## ⚙️ Installation and Setup
+## 5. Retrieval-Augmented Generation (RAG)
 
-Follow these steps to run the application locally.
+The AI Tutor implements Retrieval-Augmented Generation to provide answers grounded in teacher-uploaded educational resources.
+
+Rather than depending exclusively on the general knowledge of a language model, the system retrieves relevant document content and supplies it as contextual information during response generation.
+
+### 5.1 Document Ingestion Pipeline
+
+The ingestion workflow processes uploaded PDF documents into searchable vector representations.
+
+```text
+Teacher Uploads PDF
+        |
+        v
+PDF Retrieval
+        |
+        v
+Text Extraction (Apache PDFBox)
+        |
+        v
+Text Chunking
+        |
+        v
+Embedding Generation
+        |
+        v
+PostgreSQL + pgvector
+```
+
+**Processing stages:**
+
+1. A teacher uploads an educational PDF.
+2. The backend retrieves the uploaded document.
+3. Apache PDFBox extracts the document text.
+4. The extracted content is divided into smaller overlapping chunks.
+5. Google Gemini generates embeddings for the text chunks.
+6. Embeddings and associated document content are stored in PostgreSQL using pgvector.
+
+### 5.2 Context-Aware Question Answering
+
+When a student submits a question, the system retrieves relevant document content before generating the response.
+
+```text
+Student Question
+       |
+       v
+Question Embedding
+       |
+       v
+Vector Similarity Search
+       |
+       v
+Relevant Document Chunks
+       |
+       v
+Context Construction
+       |
+       v
+Google Gemini
+       |
+       v
+AI Tutor Response
+```
+
+**Retrieval stages:**
+
+1. The student submits an academic question.
+2. The question is converted into an embedding.
+3. pgvector performs semantic similarity search.
+4. Relevant document chunks are retrieved.
+5. Retrieved content is incorporated into the model prompt.
+6. Google Gemini generates a context-aware response.
+7. The response is returned to the student.
+
+This architecture improves the relevance of responses by incorporating information from the actual learning resources used in the classroom.
+
+---
+
+## 6. Adaptive Learning and Assessment
+
+The adaptive learning module uses assessment performance to identify areas where students may require additional practice.
+
+### Assessment Workflow
+
+1. The student completes a quiz.
+2. The system evaluates submitted answers.
+3. Assessment results are recorded.
+4. Topic-level performance is analyzed.
+5. Areas requiring improvement are identified.
+6. Learning recommendations are generated.
+7. Students can practise recommended topics through adaptive quizzes.
+
+### AI-Powered Quiz Generation
+
+Teachers can generate multiple-choice questions from uploaded course materials by selecting the relevant subject, unit, and topic.
+
+The adaptive practice module also generates personalized quizzes using the selected topic and student-related learning information.
+
+This provides an integrated assessment workflow connecting course content, AI question generation, student performance, and personalized practice.
+
+---
+
+## 7. Real-Time Classroom Communication
+
+Classroom communication is implemented using Spring WebSocket support and the STOMP messaging protocol.
+
+The backend uses a message broker to distribute classroom messages to subscribed clients.
+
+**Communication workflow:**
+
+1. A student or teacher establishes a WebSocket connection.
+2. The client subscribes to the relevant classroom topic.
+3. A message is sent to the application's messaging destination.
+4. The backend processes and persists the message.
+5. The message is broadcast to the classroom subscribers.
+6. Connected participants receive the message in real time.
+
+This enables classroom communication without repeatedly polling REST endpoints for new messages.
+
+---
+
+## 8. Database Design
+
+PostgreSQL is used as the primary relational database.
+
+The application maintains structured records for its major functional modules, including:
+
+- User accounts and roles.
+- Subjects, units, and topics.
+- Classroom information and memberships.
+- Learning materials and document metadata.
+- Quizzes and assessment questions.
+- Quiz attempts and submissions.
+- Student performance records.
+- Classroom chat messages.
+- Notifications.
+
+### Vector Storage
+
+The pgvector extension adds vector similarity search capabilities to PostgreSQL.
+
+It is used alongside relational data storage to support semantic retrieval of educational document content.
+
+This approach provides a unified database environment for structured application information and AI-related vector data.
+
+---
+
+## 9. Testing and Verification
+
+The application has undergone functional testing across its primary user workflows.
+
+| Area | Verification |
+|---|---|
+| Authentication | Student and teacher login workflows |
+| Subject Management | Subject, unit, and topic operations |
+| Classroom Management | Classroom and student management |
+| Learning Resources | PDF upload and document processing |
+| AI Tutor | AI interactions and document-grounded responses |
+| Quiz Management | Quiz creation and management |
+| AI Quiz Generation | AI-based MCQ generation |
+| Assessment | Quiz attempts, submissions, and result calculation |
+| Adaptive Learning | Topic performance and learning recommendations |
+| Classroom Chat | Student–teacher messaging |
+| API Verification | REST API testing using Postman |
+
+---
+
+## 10. Local Development Setup
+
+Follow the instructions below to configure and run the application locally.
 
 ### Prerequisites
 
-Make sure you have installed:
+Ensure the following tools are installed:
 
-- Java Development Kit (JDK)
-- Maven
-- Node.js and npm
-- PostgreSQL
-- pgvector PostgreSQL extension
-- Google Gemini API key
+- Java Development Kit (JDK).
+- Apache Maven.
+- Node.js and npm.
+- PostgreSQL.
+- pgvector PostgreSQL extension.
+- Google Gemini API key.
 
 ### Step 1: Clone the Repository
 
@@ -246,9 +357,9 @@ git clone https://github.com/Sujal-Shejwal/adaptive-ai-tutor.git
 cd adaptive-ai-tutor
 ```
 
-### Step 2: Configure PostgreSQL
+### Step 2: Configure the Database
 
-Create a database:
+Create a PostgreSQL database:
 
 ```sql
 CREATE DATABASE adaptive_ai_tutor;
@@ -262,7 +373,7 @@ CREATE EXTENSION IF NOT EXISTS vector;
 
 ### Step 3: Configure Backend Environment Variables
 
-Configure the following environment variables:
+Configure the required environment variables in your local development environment.
 
 ```env
 SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/adaptive_ai_tutor
@@ -278,9 +389,9 @@ MAIL_USERNAME=your_email
 MAIL_PASSWORD=your_email_app_password
 ```
 
-Never commit actual API keys, database credentials, or email passwords to GitHub.
+**Security note:** Never commit actual API keys, database credentials, or email passwords to the repository.
 
-### Step 4: Start the Backend
+### Step 4: Run the Backend
 
 Open a terminal:
 
@@ -290,15 +401,15 @@ cd backend
 mvn spring-boot:run
 ```
 
-Backend URL:
+Backend development URL:
 
 ```text
 http://localhost:8080
 ```
 
-### Step 5: Configure and Start the Frontend
+### Step 5: Install Frontend Dependencies
 
-Open another terminal:
+Open a separate terminal:
 
 ```bash
 cd frontend
@@ -306,72 +417,88 @@ cd frontend
 npm install
 ```
 
-Configure the frontend API URL in the frontend environment file according to your API configuration.
+Configure the frontend API endpoint using the environment variable expected by your application.
 
-For example, if your application uses `VITE_API_BASE_URL`:
+For example, if the application uses `VITE_API_BASE_URL`:
 
 ```env
 VITE_API_BASE_URL=http://localhost:8080
 ```
 
-Start the development server:
+### Step 6: Run the Frontend
 
 ```bash
 npm run dev
 ```
 
-Frontend URL:
+Frontend development URL:
 
 ```text
 http://localhost:5173
 ```
 
-The application should now be accessible locally.
+The application should now be available in your browser.
 
 ---
 
-## 🧪 Testing
+## 11. Deployment
 
-The application has been tested through functional workflows, including:
+The project has been deployed using the following hosting services:
 
-- Student and teacher login workflows.
-- Subject and classroom management.
-- PDF learning material upload.
-- AI Tutor interactions.
-- AI quiz generation.
-- Quiz attempts and submissions.
-- Quiz result calculation.
-- Adaptive learning recommendations.
-- Student–teacher classroom messaging.
-- REST API verification using Postman.
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Database | Railway |
+| Custom Domain | adaptiveaitutor.me |
+
+**Application URL:** https://www.adaptiveaitutor.me/
+
+The application has previously been deployed and made accessible through its custom domain. Current public availability depends on the hosting account and deployment status.
 
 ---
 
-## 🔮 Future Enhancements
+## 12. Future Development
 
-- Multilingual AI tutoring.
-- Voice-based AI learning assistance.
+Potential areas for further development include:
+
+- Multilingual academic assistance.
+- Voice-enabled AI tutoring.
 - More advanced adaptive learning algorithms.
 - Predictive student performance analytics.
 - Additional AI model integrations.
-- Personalized learning paths.
-- Advanced educational analytics and reporting.
+- Personalized learning path generation.
+- Advanced educational reporting and analytics.
 
 ---
 
-## 👨‍💻 Developer
+## 13. Project Information
+
+| Attribute | Details |
+|---|---|
+| Project Name | Adaptive AI Tutor |
+| Project Type | Full-Stack AI-Powered Educational Platform |
+| Domain | Artificial Intelligence / EdTech |
+| Frontend | React.js |
+| Backend | Java, Spring Boot |
+| Database | PostgreSQL, pgvector |
+| AI Integration | Google Gemini, Spring AI |
+| Repository | [adaptive-ai-tutor](https://github.com/Sujal-Shejwal/adaptive-ai-tutor) |
+
+---
+
+## 14. Author
 
 **Sujal Shejwal**
 
-B.Tech – Information Technology
+B.Tech in Information Technology
 
-- **GitHub:** [Sujal-Shejwal](https://github.com/Sujal-Shejwal)
-- **LinkedIn:** [Sujal Shejwal](https://www.linkedin.com/in/sujal-shejwal-76b369259/)
-- **Project Repository:** [Adaptive AI Tutor](https://github.com/Sujal-Shejwal/adaptive-ai-tutor)
-- **Live Demo:** [adaptiveaitutor.me](https://www.adaptiveaitutor.me/)
+- GitHub: [github.com/Sujal-Shejwal](https://github.com/Sujal-Shejwal)
+- LinkedIn: [linkedin.com/in/sujal-shejwal-76b369259](https://www.linkedin.com/in/sujal-shejwal-76b369259/)
 
 ---
 
 <p align="center">
-  <strong>Adaptive AI Tutor — Making Learning Smarter, Personalized, and Accessible.</strong>
+  <strong>Adaptive AI Tutor</strong>
+  <br />
+  Intelligent Learning. Personalized Education.
 </p>
